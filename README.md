@@ -14,6 +14,11 @@ python -m http.server 8000
 
 그다음 `http://localhost:8000`을 엽니다. 별도의 빌드 과정이나 패키지 설치는 필요하지 않습니다. WebGL을 지원하는 최신 브라우저를 권장합니다.
 
+## 발표 자료
+
+- [NEON COAST 웹슬라이드](https://jhb090913-stack.github.io/neon-coast-3d/slides/) — 실제 게임 화면과 프로젝트의 What / Why / When을 소개합니다.
+- 슬라이드 이동: `←` / `→` 또는 `Space`. 모바일에서는 화면을 좌우로 밀어 이동할 수 있습니다.
+
 ## 조작법
 
 | 키 | 동작 |
@@ -48,6 +53,8 @@ python -m http.server 8000
 - `index.html` — 게임 화면, HUD, 시작 화면
 - `game3d.js` — Three.js 월드, 차량 조작, 미션과 게임 로직
 - `three.min.js` — Three.js 라이브러리
+- `slides/index.html` — 애니메이션이 포함된 프로젝트 소개 웹슬라이드
+- `slides/assets/gameplay.png` — 실제 게임 플레이 화면 캡처
 
 ## 알려진 범위
 

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101719">
+  <title>NEON COAST — 프로젝트 소개</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#101719;--panel:#172123;--ink:#f2f2e9;--muted:#a9b5b1;--lime:#d9ff5a;--cyan:#71d5d2;--line:#ffffff20}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",sans-serif}
+    button,a{font:inherit}
+    .grain{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+    .top{position:fixed;z-index:10;top:0;left:0;right:0;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 4.2vw;border-bottom:1px solid #ffffff12;background:linear-gradient(#101719e8,#1017199c);backdrop-filter:blur(10px)}
+    .wordmark{display:flex;align-items:center;gap:11px;font:800 16px "Barlow Condensed",sans-serif;letter-spacing:2.4px}
+    .mark{display:grid;place-items:center;width:29px;height:29px;color:var(--lime);border:1px solid #d9ff5a9a;transform:skew(-8deg);font-size:20px}
+    .deck-tag{font:600 10px "Barlow Condensed",sans-serif;letter-spacing:2.2px;color:#9eaaa5}
+    .progress{position:fixed;z-index:12;left:0;top:67px;height:2px;width:100%;background:#ffffff12}
+    .progress i{display:block;height:100%;width:16.67%;background:var(--lime);box-shadow:0 0 14px #d9ff5a88;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+    main{height:100%;position:relative}
+    .slide{position:absolute;inset:0;display:grid;align-items:center;padding:100px 9vw 76px;opacity:0;visibility:hidden;transform:translateY(18px) scale(.992);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1),visibility .45s;overflow:hidden}
+    .slide.is-active{opacity:1;visibility:visible;transform:none}
+    .slide-inner{width:min(1180px,100%);margin:auto;position:relative;z-index:1}
+    .eyebrow{font:700 12px "Barlow Condensed",sans-serif;letter-spacing:3.2px;text-transform:uppercase;color:var(--lime);margin:0 0 18px}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,.display{font-family:"Barlow Condensed","Noto Sans KR",sans-serif}
+    h2{font-size:clamp(48px,7.1vw,94px);line-height:.91;letter-spacing:-1.8px;font-weight:800;margin-bottom:24px}
+    h2 em{font-style:normal;color:var(--lime)}
+    .lead{font-size:clamp(16px,1.8vw,21px);line-height:1.75;color:#c1cbc4;max-width:720px}
+    .small{font-size:12px;line-height:1.7;color:var(--muted)}
+    .reveal{opacity:0;transform:translateY(22px)}
+    .is-active .reveal{animation:rise .65s cubic-bezier(.2,.8,.2,1) forwards}
+    .is-active .delay-1{animation-delay:.10s}.is-active .delay-2{animation-delay:.20s}.is-active .delay-3{animation-delay:.30s}.is-active .delay-4{animation-delay:.40s}
+    @keyframes rise{to{opacity:1;transform:translateY(0)}}
+    .cover{background:radial-gradient(ellipse at 74% 48%,#48635d50,transparent 44%),linear-gradient(120deg,#101719 10%,#152020 62%,#243432)}
+    .cover::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101719 1%,#101719ed 28%,#10171920 72%,#10171955),linear-gradient(0deg,#101719 0%,transparent 30%)}
+    .cover-copy{position:relative;z-index:2;max-width:580px}
+    .cover h1{font-size:clamp(80px,14vw,180px);letter-spacing:-4px;line-height:.72;margin:0 0 29px;font-weight:900}
+    .cover h1 span{color:var(--lime)}
+    .cover .sub{font-size:clamp(15px,1.7vw,20px);line-height:1.7;color:#d0d5cc;max-width:430px}
+    .cover-shot{position:absolute;right:-3vw;top:17%;width:61%;height:68%;object-fit:cover;object-position:center;border:1px solid #d9ff5a70;box-shadow:0 32px 100px #0009;transform:perspective(1100px) rotateY(-9deg) rotateZ(-1deg);animation:shotIn 1.2s cubic-bezier(.2,.8,.2,1) both}
+    .cover-shot::after{content:""}
+    @keyframes shotIn{from{opacity:0;transform:perspective(1100px) translateX(90px) rotateY(-15deg)}to{opacity:1;transform:perspective(1100px) rotateY(-9deg) rotateZ(-1deg)}}
+    .chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:25px}
+    .chip{border:1px solid #ffffff2b;color:#d2dad0;padding:8px 12px;font:600 10px "Barlow Condensed",sans-serif;letter-spacing:1.7px;text-transform:uppercase;background:#111a1b9e}
+    .two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center}
+    .feature-list{display:grid;gap:12px}
+    .feature{display:grid;grid-template-columns:48px 1fr;gap:15px;padding:17px 18px;background:linear-gradient(110deg,#ffffff0d,#ffffff03);border:1px solid #ffffff12}
+    .feature-num{font:700 25px "Barlow Condensed",sans-serif;color:var(--lime)}
+    .feature h3{font-size:15px;margin:1px 0 5px}
+    .feature p{font-size:11px;line-height:1.7;color:var(--muted);margin:0}
+    .quote{font:700 clamp(24px,3.4vw,44px)/1.35 "Barlow Condensed","Noto Sans KR",sans-serif;max-width:620px;border-left:3px solid var(--lime);padding:6px 0 6px 25px}
+    .quote span{color:var(--lime)}
+    .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+    .why-card{min-height:185px;padding:22px;background:#172123;border:1px solid #ffffff14;position:relative;overflow:hidden}
+    .why-card::after{content:"";position:absolute;width:130px;height:130px;border:1px solid #d9ff5a18;border-radius:50%;right:-56px;bottom:-67px;transition:transform .8s}
+    .is-active .why-card:hover::after{transform:scale(1.4)}
+    .why-card .icon{font-size:23px;color:var(--lime);margin-bottom:20px}
+    .why-card h3{font-size:15px;margin:0 0 8px}
+    .why-card p{font-size:11px;line-height:1.75;color:var(--muted);margin:0}
+    .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;margin:55px 2% 0}
+    .timeline::before{content:"";height:1px;position:absolute;left:0;right:0;top:16px;background:linear-gradient(90deg,var(--lime),#71d5d288,#ffffff18)}
+    .moment{position:relative;padding:48px 24px 0 0}
+    .moment::before{content:"";position:absolute;top:9px;left:0;width:14px;height:14px;background:var(--lime);border:4px solid #172123;border-radius:50%;box-shadow:0 0 0 1px #d9ff5a80}
+    .moment:last-child::before{background:var(--cyan);box-shadow:0 0 0 1px #71d5d288}
+    .moment .label{font:700 11px "Barlow Condensed",sans-serif;letter-spacing:2px;color:var(--lime);text-transform:uppercase}
+    .moment h3{font-size:18px;margin:10px 0}
+    .moment p{font-size:12px;line-height:1.8;color:var(--muted);max-width:275px}
+    .how-visual{position:relative;background:#182122;border:1px solid #ffffff18;padding:8px;box-shadow:0 24px 70px #0007}
+    .how-visual img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+    .image-caption{display:flex;justify-content:space-between;gap:15px;padding:11px 8px 4px;color:#aab6b0;font:600 10px "Barlow Condensed",sans-serif;letter-spacing:1.3px}
+    .image-caption span:last-child{color:var(--lime)}
+    .loop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:25px}
+    .loop span{padding:11px 14px;border:1px solid #ffffff1c;background:#ffffff08;font-size:11px;color:#d1d8d0}
+    .loop b{font:700 16px "Barlow Condensed",sans-serif;color:var(--lime)}
+    .honest{padding:16px 18px;margin-top:25px;background:#d9ff5a0c;border-left:2px solid var(--lime);font-size:11px;line-height:1.7;color:#bdc8c0}
+    .end{background:radial-gradient(ellipse at 70% 50%,#397b7650,transparent 42%),#101719}
+    .end .lead{max-width:560px}
+    .end-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:29px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 19px;text-decoration:none;font:700 11px "Barlow Condensed",sans-serif;letter-spacing:1.6px;text-transform:uppercase;transition:transform .2s,background .2s}
+    .btn:hover{transform:translateY(-3px)}
+    .btn-primary{background:var(--lime);color:#101719}
+    .btn-ghost{border:1px solid #ffffff38;color:var(--ink)}
+    .end-note{margin-top:28px;font-size:10px;color:#83918c}
+    .big-orb{position:absolute;right:5vw;top:18%;width:min(38vw,430px);aspect-ratio:1;border:1px solid #d9ff5a2a;border-radius:50%;animation:orbit 22s linear infinite}
+    .big-orb::before,.big-orb::after{content:"";position:absolute;border:1px solid #71d5d233;border-radius:50%;inset:12%}
+    .big-orb::after{inset:27%;border-color:#ffffff21}
+    .big-orb i{position:absolute;width:11px;height:11px;background:var(--lime);border-radius:50%;top:20%;left:16%;box-shadow:0 0 26px var(--lime)}
+    @keyframes orbit{to{transform:rotate(360deg)}}
+    .nav{position:fixed;z-index:15;left:0;right:0;bottom:0;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 4.2vw;background:linear-gradient(0deg,#101719f5,#10171999);border-top:1px solid #ffffff12}
+    .nav-left{font:600 10px "Barlow Condensed",sans-serif;letter-spacing:1.6px;color:#95a19c}
+    .nav-controls{display:flex;align-items:center;gap:10px}
+    .dots{display:flex;gap:7px;margin-right:12px}
+    .dot{width:6px;height:6px;padding:0;border:0;border-radius:99px;background:#65716b;cursor:pointer;transition:all .25s}
+    .dot.active{width:22px;background:var(--lime)}
+    .arrow{width:34px;height:34px;display:grid;place-items:center;background:#ffffff0a;border:1px solid #ffffff26;color:#fff;cursor:pointer;transition:all .2s}
+    .arrow:hover{color:var(--lime);border-color:var(--lime)}
+    .counter{min-width:54px;text-align:center;font:700 12px "Barlow Condensed",sans-serif;letter-spacing:1.4px;color:#aab4ae}
+    .counter strong{color:var(--lime)}
+    .hint{position:fixed;z-index:10;right:4.2vw;top:87px;color:#88948e;font:600 9px "Barlow Condensed",sans-serif;letter-spacing:1.6px}
+    @media(max-width:760px){
+      .top{height:58px;padding:0 20px}.progress{top:57px}.slide{padding:90px 22px 80px;align-items:start;overflow-y:auto}.slide-inner{margin:auto}
+      .cover{align-items:center}.cover-shot{right:-28%;top:44%;width:120%;height:44%;opacity:.36;transform:none;object-position:center}
+      .cover::before{background:linear-gradient(90deg,#101719e8,#10171988),linear-gradient(0deg,#101719 0%,transparent 60%)}
+      .cover h1{font-size:clamp(74px,19vw,125px)}
+      .two-col{grid-template-columns:1fr;gap:22px}.feature-list{grid-template-columns:1fr}
+      .why-grid{grid-template-columns:1fr;gap:9px;margin-top:20px}.why-card{min-height:auto;padding:14px 16px}.why-card .icon{margin-bottom:8px}
+      .timeline{grid-template-columns:1fr;margin:25px 0 0 8px}.timeline::before{width:1px;height:100%;left:7px;top:0;right:auto;background:linear-gradient(var(--lime),#71d5d288,#ffffff18)}
+      .moment{padding:0 0 22px 34px}.moment::before{top:1px;left:0}
+      .big-orb{width:55vw;right:-15vw;top:50%;opacity:.5}
+      .nav{height:56px;padding:0 17px}.nav-left{font-size:9px}.dots{gap:5px;margin-right:4px}.arrow{width:30px;height:30px}.hint{display:none}
+      .lead{font-size:15px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="top">
+    <div class="wordmark"><span class="mark">N</span><span>NEON COAST</span></div>
+    <div class="deck-tag">PROJECT STORY &nbsp; / &nbsp; 2026</div>
+  </header>
+  <div class="progress"><i id="progress"></i></div>
+  <div class="hint">USE ← → OR SPACE TO NAVIGATE</div>
+  <main id="deck" aria-live="polite">
+    <section class="slide cover is-active" aria-label="표지">
+      <img class="cover-shot" src="assets/gameplay.png" alt="NEON COAST 게임 플레이 화면: 3D 해안 도시 도로와 차량, 미니맵 및 미션 HUD">
+      <div class="slide-inner cover-copy">
+        <p class="eyebrow reveal">A SMALL OPEN WORLD, BUILT TO DRIVE</p>
+        <h1 class="reveal delay-1">NEON<br><span>COAST</span></h1>
+        <p class="sub reveal delay-2">도시를 설명하는 대신, 직접 운전해 볼 수 있게.<br>브라우저에서 만나는 작은 3D 오픈월드.</p>
+        <div class="chips reveal delay-3"><span class="chip">3D BROWSER GAME</span><span class="chip">PLAYABLE PROTOTYPE</span><span class="chip">VICE CITY · 1986</span></div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="What: 프로젝트 소개">
+      <div class="slide-inner two-col">
+        <div>
+          <p class="eyebrow reveal">01 &nbsp; / &nbsp; WHAT</p>
+          <h2 class="reveal delay-1">무엇을<br><em>만들었나?</em></h2>
+          <p class="lead reveal delay-2">NEON COAST는 웹 브라우저에서 바로 즐기는 <strong>3D 오픈월드 드라이빙 프로토타입</strong>입니다. 차를 몰고 도시를 탐험하며 배송 미션을 수행합니다.</p>
+          <div class="honest reveal delay-3">상용 오픈월드 게임을 복제하는 대신, 핵심 재미를 직접 만든 작은 도시와 시스템으로 실험합니다.</div>
+        </div>
+        <div class="feature-list">
+          <article class="feature reveal delay-1"><div class="feature-num">01</div><div><h3>운전과 탐험</h3><p>차량 조작, 3D 추적 카메라, 해안 도시를 한 화면에서.</p></div></article>
+          <article class="feature reveal delay-2"><div class="feature-num">02</div><div><h3>짧고 분명한 미션</h3><p>픽업 지점에서 출발해 목적지에 배달하고 보상을 받습니다.</p></div></article>
+          <article class="feature reveal delay-3"><div class="feature-num">03</div><div><h3>도시의 반응</h3><p>수배 레벨과 경찰 추격으로 플레이에 긴장감을 더합니다.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Why: 만든 이유">
+      <div class="slide-inner">
+        <p class="eyebrow reveal">02 &nbsp; / &nbsp; WHY</p>
+        <h2 class="reveal delay-1">왜 이 작은<br><em>도시를 만들었나?</em></h2>
+        <p class="quote reveal delay-2">“오픈월드의 재미를 말로 설명하기보다,<br><span>플레이 가능한 한 바퀴</span>로 보여주자.”</p>
+        <div class="why-grid">
+          <article class="why-card reveal delay-1"><div class="icon">↗</div><h3>직접 느끼기</h3><p>키를 누르고, 차가 움직이고, 도시가 반응하는 과정을 즉시 경험합니다.</p></article>
+          <article class="why-card reveal delay-2"><div class="icon">◎</div><h3>핵심 루프 검증</h3><p>운전 → 목표 발견 → 미션 완료라는 흐름이 재미있는지 작게 시험합니다.</p></article>
+          <article class="why-card reveal delay-3"><div class="icon">⌘</div><h3>쉽게 공유하기</h3><p>설치 없이 링크로 실행할 수 있어, 누구나 결과물을 바로 확인할 수 있습니다.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="When: 현재와 다음 단계">
+      <div class="slide-inner">
+        <p class="eyebrow reveal">03 &nbsp; / &nbsp; WHEN</p>
+        <h2 class="reveal delay-1">지금은 <em>플레이 가능한</em><br>첫 번째 이정표</h2>
+        <p class="lead reveal delay-2">아이디어만 있는 단계가 아니라, 운전하고 미션을 끝까지 해볼 수 있는 프로토타입입니다.</p>
+        <div class="timeline">
+          <article class="moment reveal delay-1"><span class="label">NOW · PLAYABLE</span><h3>도시를 달려보기</h3><p>3D 도로, 차량 조작, 미니맵과 배송 미션으로 현재의 게임 루프를 체험합니다.</p></article>
+          <article class="moment reveal delay-2"><span class="label">NEXT · ITERATE</span><h3>작게 더하기</h3><p>다음 개선 후보: 교통량, 다양한 미션, 차량과 도시의 디테일.</p></article>
+          <article class="moment reveal delay-3"><span class="label">ALWAYS · SHARE</span><h3>링크로 공개</h3><p>GitHub 저장소와 GitHub Pages를 통해 플레이와 소개 자료를 공유합니다.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="How: 게임이 동작하는 방식">
+      <div class="slide-inner two-col">
+        <div>
+          <p class="eyebrow reveal">04 &nbsp; / &nbsp; HOW IT FEELS</p>
+          <h2 class="reveal delay-1">한 번의 배송이<br><em>게임이 된다</em></h2>
+          <p class="lead reveal delay-2">작은 목표 하나가 운전, 길 찾기, 보상, 추격을 연결합니다. 실제 화면을 보며 바로 이해할 수 있습니다.</p>
+          <div class="loop reveal delay-3"><span>운전</span><b>→</b><span>픽업</span><b>→</b><span>배달</span><b>→</b><span>보상</span></div>
+          <p class="small reveal delay-4" style="margin-top:17px">WASD로 운전 · F로 승하차 · Space로 핸드브레이크</p>
+        </div>
+        <figure class="how-visual reveal delay-2">
+          <img src="assets/gameplay.png" alt="실제 브라우저에서 실행 중인 NEON COAST 게임">
+          <figcaption class="image-caption"><span>IN-GAME CAPTURE · VICE CITY</span><span>LIVE GAMEPLAY</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide end" aria-label="마무리와 플레이 링크">
+      <div class="big-orb" aria-hidden="true"><i></i></div>
+      <div class="slide-inner">
+        <p class="eyebrow reveal">05 &nbsp; / &nbsp; TAKE THE WHEEL</p>
+        <h2 class="reveal delay-1">설명은 여기까지.<br><em>직접 달려보세요.</em></h2>
+        <p class="lead reveal delay-2">NEON COAST는 완성된 대작이 아니라, 공개하고 함께 키워가는 웹 게임 프로토타입입니다.</p>
+        <div class="end-actions reveal delay-3">
+          <a class="btn btn-primary" href="../">게임 실행 <span>↗</span></a>
+          <a class="btn btn-ghost" href="https://github.com/jhb090913-stack/neon-coast-3d">GitHub 저장소 <span>↗</span></a>
+        </div>
+        <p class="end-note reveal delay-4">개인 제작 프로토타입 · GTA 및 Rockstar Games와 무관한 오리지널 프로젝트</p>
+      </div>
+    </section>
+  </main>
+  <footer class="nav">
+    <div class="nav-left">NEON COAST &nbsp; / &nbsp; PROJECT PRESENTATION</div>
+    <div class="nav-controls">
+      <div class="dots" id="dots" aria-label="슬라이드 선택"></div>
+      <button class="arrow" id="prev" aria-label="이전 슬라이드">←</button>
+      <div class="counter"><strong id="current">01</strong> &nbsp;/&nbsp; 06</div>
+      <button class="arrow" id="next" aria-label="다음 슬라이드">→</button>
+    </div>
+  </footer>
+  <div class="grain" aria-hidden="true"></div>
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll(".slide")];
+      const dots = document.querySelector("#dots");
+      const progress = document.querySelector("#progress");
+      const current = document.querySelector("#current");
+      let index = 0;
+      slides.forEach((_, i) => {
+        const b = document.createElement("button");
+        b.className = "dot" + (i === 0 ? " active" : "");
+        b.setAttribute("aria-label", `슬라이드 ${i + 1}`);
+        b.addEventListener("click", () => show(i));
+        dots.appendChild(b);
+      });
+      function show(next) {
+        index = (next + slides.length) % slides.length;
+        slides.forEach((s, i) => {
+          s.classList.toggle("is-active", i === index);
+          s.setAttribute("aria-hidden", i === index ? "false" : "true");
+        });
+        [...dots.children].forEach((d, i) => d.classList.toggle("active", i === index));
+        current.textContent = String(index + 1).padStart(2, "0");
+        progress.style.width = `${((index + 1) / slides.length) * 100}%`;
+        history.replaceState(null, "", `#${index + 1}`);
+      }
+      document.querySelector("#prev").addEventListener("click", () => show(index - 1));
+      document.querySelector("#next").addEventListener("click", () => show(index + 1));
+      addEventListener("keydown", e => {
+        if (["ArrowRight", " ", "PageDown"].includes(e.key)) { e.preventDefault(); show(index + 1); }
+        if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(index - 1); }
+        if (e.key === "Home") show(0);
+        if (e.key === "End") show(slides.length - 1);
+      });
+      let touchX = null;
+      addEventListener("touchstart", e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+      addEventListener("touchend", e => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 60) show(index + (dx < 0 ? 1 : -1));
+        touchX = null;
+      }, { passive: true });
+      const initial = Number(location.hash.slice(1));
+      if (initial > 0 && initial <= slides.length) show(initial - 1);
+    })();
+  </script>
+</body>
+</html>
