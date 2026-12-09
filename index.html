@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b1114">
+<title>NEON COAST — 오픈월드 드라이브</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--lime:#d9ff5a;--muted:#91a0a1;--panel:rgba(12,19,21,.82)}
+*{box-sizing:border-box}body{margin:0;background:#0b1114;color:#f4f5e9;font-family:"Noto Sans KR",sans-serif;overflow:hidden}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,rgba(2,7,8,.48) 100%)}
+.topbar{position:fixed;top:26px;left:30px;right:30px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px;text-shadow:0 2px 16px #000}
+.brandmark{width:36px;height:36px;border:1px solid rgba(217,255,90,.65);display:grid;place-items:center;color:var(--lime);font:900 23px "Barlow Condensed",sans-serif;transform:skew(-8deg)}
+.brand h1{font:800 20px "Barlow Condensed",sans-serif;letter-spacing:3px;margin:0}.brand p{font-size:9px;color:#a8b1ac;letter-spacing:2px;margin:2px 0 0}
+.wanted{display:flex;gap:6px;align-items:center;font-size:19px;color:rgba(255,255,255,.2);filter:drop-shadow(0 1px 8px #000)}
+.wanted .on{color:#f5f0d8;text-shadow:0 0 12px #fff}
+.mission{position:fixed;top:92px;left:30px;width:min(320px,calc(100vw - 60px));background:var(--panel);border:1px solid rgba(255,255,255,.1);border-left:3px solid var(--lime);padding:15px 18px;backdrop-filter:blur(8px);box-shadow:0 12px 38px #0005}
+.eyebrow{font:700 10px "Barlow Condensed",sans-serif;letter-spacing:2px;color:var(--lime);text-transform:uppercase}
+.mission h2{font-size:15px;margin:6px 0 5px;font-weight:700}.mission p{font-size:11px;color:#aab5b2;line-height:1.65;margin:0}
+.mission .reward{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff15;margin-top:12px;padding-top:10px;font-size:10px;color:#96a3a0}
+.reward strong{color:var(--lime);font:700 14px "Barlow Condensed",sans-serif;letter-spacing:1px}
+.minimap-wrap{position:fixed;right:30px;top:88px;width:168px;background:var(--panel);padding:8px;border:1px solid #ffffff20;box-shadow:0 12px 38px #0005}
+#minimap{width:150px;height:150px;display:block}
+.map-label{display:flex;justify-content:space-between;padding:7px 2px 1px;color:#aab5b2;font:600 9px "Barlow Condensed",sans-serif;letter-spacing:1.5px}
+.map-label span:last-child{color:var(--lime)}
+.bottom{position:fixed;left:30px;right:30px;bottom:24px;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}
+.speedbox{display:flex;align-items:baseline;gap:7px;text-shadow:0 2px 12px #000}
+.speed{font:700 49px/.85 "Barlow Condensed",sans-serif;letter-spacing:-1px}.unit{color:#9ca9a6;font:700 11px "Barlow Condensed",sans-serif;letter-spacing:2px}
+.location{font-size:10px;color:#aab5b2;letter-spacing:1px;margin-top:9px;text-shadow:0 2px 8px #000}
+.controls{display:flex;gap:15px;padding:10px 13px;background:rgba(12,19,21,.66);border:1px solid #ffffff16;color:#b3bfbb;font-size:10px}
+.controls b{color:#f2f3e9;font-weight:700}.key{display:inline-block;border:1px solid #ffffff3a;padding:2px 5px;margin-right:4px;color:#fff;font:600 9px "Barlow Condensed",sans-serif}
+.toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font:800 16px "Barlow Condensed",sans-serif;letter-spacing:2px;color:var(--lime);text-shadow:0 2px 16px #000;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center}
+.toast.show{opacity:1}
+.intro{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 44%,rgba(17,28,29,.82),rgba(4,9,10,.96));z-index:5;transition:opacity .5s,visibility .5s}
+.intro.hide{opacity:0;visibility:hidden}
+.intro-card{text-align:center;padding:30px}
+.intro-kicker{font:700 11px "Barlow Condensed",sans-serif;letter-spacing:5px;color:var(--lime)}
+.intro h2{font:900 clamp(58px,10vw,112px)/.82 "Barlow Condensed",sans-serif;letter-spacing:-2px;margin:22px 0 15px}
+.intro h2 span{color:var(--lime)}
+.intro p{color:#a5b2ae;font-size:12px;line-height:1.8;margin:0 auto 27px;max-width:360px}
+.start{pointer-events:auto;border:0;padding:14px 26px;background:var(--lime);color:#111817;font:800 12px "Barlow Condensed",sans-serif;letter-spacing:2px;cursor:pointer;transition:transform .15s,background .15s}
+.start:hover{transform:translateY(-2px);background:#e8ff9c}
+.tip{font-size:9px!important;color:#74817e!important;letter-spacing:1px;margin-top:15px!important}
+@media(max-width:650px){.topbar{top:16px;left:16px;right:16px}.mission{top:68px;left:16px;padding:11px 13px;width:230px}.mission h2{font-size:13px}.mission p{font-size:10px}.mission .reward{margin-top:7px;padding-top:6px}.minimap-wrap{top:auto;right:15px;bottom:98px;width:126px;padding:6px}.minimap-wrap canvas{width:112px;height:112px}.map-label{font-size:8px}.bottom{left:16px;right:16px;bottom:15px}.speed{font-size:40px}.controls{gap:8px;padding:8px;font-size:0}.controls span{font-size:9px}.brand h1{font-size:17px}.brand p{font-size:8px}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas><div class="vignette"></div>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">N</div><div><h1>NEON COAST</h1><p>VICE CITY · 1986</p></div></div>
+  <div class="wanted" id="wanted" aria-label="수배 레벨"></div>
+</header>
+<section class="mission">
+  <div class="eyebrow" id="missionLabel">SIDE JOB &nbsp; / &nbsp; 01</div>
+  <h2 id="missionTitle">야간 배송</h2>
+  <p id="missionText">지도에 표시된 픽업 지점으로 가세요.<br>물건을 받은 뒤 목적지까지 배달하면 됩니다.</p>
+  <div class="reward"><span>보상 · 현금</span><strong id="reward">$ 2,500</strong></div>
+</section>
+<div class="minimap-wrap"><canvas id="minimap" width="150" height="150"></canvas><div class="map-label"><span>VICE CITY</span><span id="district">OCEAN DRIVE</span></div></div>
+<div class="bottom">
+  <div><div class="speedbox"><span class="speed" id="speed">000</span><span class="unit">KM/H</span></div><div class="location" id="location">OCEAN DRIVE &nbsp; · &nbsp; VICE CITY</div></div>
+  <div class="controls">
+    <span><i class="key">W</i><i class="key">A</i><i class="key">S</i><i class="key">D</i>이동/운전</span>
+    <span><i class="key">F</i>차 타기/내리기</span>
+    <span><i class="key">SPACE</i>핸드브레이크</span>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<div class="intro" id="intro"><div class="intro-card">
+  <div class="intro-kicker">WELCOME TO THE SUNSHINE STATE</div>
+  <h2>NEON<br><span>COAST</span></h2>
+  <p>야자수와 네온사인, 끝없이 펼쳐진 해안도로.<br>도시의 밤은 이제 당신의 것입니다.</p>
+  <button class="start" id="start">도시로 들어가기 &nbsp; →</button>
+  <p class="tip">WASD 이동·운전 &nbsp; · &nbsp; F 차 타기/내리기 &nbsp; · &nbsp; SPACE 핸드브레이크</p>
+</div></div>
+<script type="text/plain" id="old-2d-prototype">
+(()=>{
+const canvas=document.querySelector("#game"),ctx=canvas.getContext("2d"),mini=document.querySelector("#minimap"),mctx=mini.getContext("2d");
+const WORLD=4600,STEP=460,ROAD=142,TAU=Math.PI*2;
+let w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,2),last=0,started=false,toastTimer=0;
+function resize(){w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener("resize",resize);resize();
+const keys=new Set();addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();keys.add(e.key.toLowerCase())});
+addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));
+const rand=(a,b)=>{let x=Math.sin(a*127.1+b*311.7+91.37)*43758.5453;return x-Math.floor(x)};
+let buildings=[];
+// Buildings belong only in the blocks between adjacent streets; keep all road
+// corridors clear so collision geometry can never trap the player at spawn.
+for(let gx=0;gx<9;gx++)for(let gy=0;gy<9;gy++){
+ let bx=STEP/2+gx*STEP+ROAD/2+18,by=STEP/2+gy*STEP+ROAD/2+18,bw=STEP-ROAD-36,bh=STEP-ROAD-36;
+ let park=rand(gx,gy)>.83;
+ if(park){buildings.push({x:bx,y:by,w:bw,h:bh,park:true,seed:rand(gx+9,gy)});continue}
+ let count=rand(gx+2,gy)>0.58?2:1;
+ for(let j=0;j<count;j++){
+  let gap=18,ww=count===1?bw*.82:(bw-gap)/2,xx=bx+(bw-count*ww-(count-1)*gap)/2+j*(ww+gap);
+  let hh=bh*(.76+rand(gx+j+4,gy)*.18),yy=by+(bh-hh)/2;
+  buildings.push({x:xx,y:yy,w:ww,h:hh,seed:rand(gx+j,gy+5),tone:Math.floor(rand(gx,gy+j)*4)})
+ }
+}
+// Start exactly on a road intersection, never inside a generated building.
+const player={x:STEP/2,y:STEP/2,a:0,v:0,skid:0};
+let onFoot=false,foot={x:player.x,y:player.y+28,a:0};
+let cash=12850,wanted=0,police=[],missionStage=0,missionIndex=0,checkpoint={x:STEP*1.46,y:STEP*.48},dropoff={x:STEP*3.48,y:STEP*2.48};
+const camera={x:player.x,y:player.y};
+function roadAt(x,y){return Math.min(Math.abs((x%STEP)-STEP/2),STEP-Math.abs((x%STEP)-STEP/2))<ROAD/2+5||Math.min(Math.abs((y%STEP)-STEP/2),STEP-Math.abs((y%STEP)-STEP/2))<ROAD/2+5}
+function blocked(x,y){for(const b of buildings){if(b.park)continue;let pad=12;if(x>b.x-pad&&x<b.x+b.w+pad&&y>b.y-pad&&y<b.y+b.h+pad)return true}return x<22||y<22||x>WORLD-22||y>WORLD-22}
+function showToast(text){let el=document.querySelector("#toast");el.innerHTML=text;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2100)}
+function setWanted(n){wanted=Math.max(0,Math.min(5,n));document.querySelector("#wanted").innerHTML=Array.from({length:5},(_,i)=>`<span class="${i<wanted?"on":""}">★</span>`).join("")}
+setWanted(0);
+function worldToScreen(x,y){return{x:x-camera.x+w/2,y:y-camera.y+h/2}}
+function activePosition(){return onFoot?foot:player}
+function drawRoads(){
+ ctx.fillStyle="#455146";ctx.fillRect(-w,-h,WORLD+2*w,WORLD+2*h);
+ // parks and blocks
+ for(const b of buildings){let p=worldToScreen(b.x,b.y);if(p.x>w||p.x+b.w<0||p.y>h||p.y+b.h<0)continue;
+  if(b.park){ctx.fillStyle="#344d3b";ctx.fillRect(p.x,p.y,b.w,b.h);ctx.strokeStyle="#71845a";ctx.lineWidth=2;ctx.strokeRect(p.x+8,p.y+8,b.w-16,b.h-16);
+   for(let i=0;i<8;i++){let tx=p.x+15+rand(i,b.seed)*Math.max(10,b.w-30),ty=p.y+15+rand(i+4,b.seed)*Math.max(10,b.h-30);ctx.fillStyle="#1f3d35";ctx.beginPath();ctx.arc(tx,ty,5+rand(i+7,b.seed)*5,0,TAU);ctx.fill();ctx.fillStyle="#728455";ctx.beginPath();ctx.arc(tx-2,ty-2,3,0,TAU);ctx.fill()}continue}
+  ctx.fillStyle="rgba(12,17,16,.28)";ctx.fillRect(p.x+7,p.y+9,b.w,b.h);
+  const colors=["#b7a58a","#d0bca0","#9eaaa1","#c4b7a1"];ctx.fillStyle=colors[b.tone];ctx.fillRect(p.x,p.y,b.w,b.h);
+  ctx.fillStyle="rgba(46,55,50,.42)";ctx.fillRect(p.x+5,p.y+5,b.w-10,5);
+  // roof detailing
+  ctx.fillStyle=["#9c866e","#a99a83","#81918a","#aa9980"][b.tone];ctx.fillRect(p.x+12,p.y+14,b.w-24,b.h-28);
+  ctx.strokeStyle="rgba(241,225,187,.22)";ctx.lineWidth=1;ctx.strokeRect(p.x+12,p.y+14,b.w-24,b.h-28);
+  ctx.fillStyle="rgba(226,208,164,.42)";for(let k=0;k<3;k++){ctx.fillRect(p.x+18+k*18,p.y+18,5,3);ctx.fillRect(p.x+18+k*18,p.y+b.h-22,5,3)}
+ }
+ // road surface and blocks
+ for(let n=0;n<10;n++){let x=n*STEP+STEP/2-camera.x+w/2,y=n*STEP+STEP/2-camera.y+h/2;
+   ctx.fillStyle="#292f30";ctx.fillRect(x-ROAD/2,-h,ROAD,WORLD+2*h);ctx.fillRect(-w,y-ROAD/2,WORLD+2*w,ROAD);
+   ctx.fillStyle="#333a3b";ctx.fillRect(x-ROAD/2,-h,5,WORLD+2*h);ctx.fillRect(x+ROAD/2-5,-h,5,WORLD+2*h);ctx.fillRect(-w,y-ROAD/2,WORLD+2*w,5);ctx.fillRect(-w,y+ROAD/2-5,WORLD+2*w,5);
+   ctx.strokeStyle="rgba(228,215,153,.42)";ctx.lineWidth=2;ctx.setLineDash([20,18]);ctx.beginPath();ctx.moveTo(x,-h);ctx.lineTo(x,h*2);ctx.moveTo(-w,y);ctx.lineTo(w*2,y);ctx.stroke();ctx.setLineDash([]);
+   // crosswalks around intersections
+   for(let s=-1;s<=1;s+=2){for(let i=-3;i<=3;i++){ctx.fillStyle="rgba(216,222,203,.42)";ctx.fillRect(x+i*10+2,y+s*ROAD*.62,5,17);ctx.fillRect(x+s*ROAD*.62,y+i*10+2,17,5)}}
+ }
+ // coastal water edge
+ ctx.fillStyle="#1b5960";ctx.fillRect(WORLD-40-camera.x+w/2,-h,300,WORLD+2*h);
+ ctx.fillStyle="#26767a";ctx.fillRect(WORLD-40-camera.x+w/2,-h,4,WORLD+2*h);
+ for(let i=0;i<28;i++){let yy=((i*179-camera.y*.2)% (h+200)+h+200)%(h+200)-100;ctx.strokeStyle="rgba(140,223,208,.16)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(w-80+Math.sin(i)*14,yy);ctx.lineTo(w+150,yy+12);ctx.stroke()}
+ // street lights
+ for(let n=0;n<10;n++){for(let axis=0;axis<2;axis++)for(let q=0;q<8;q++){let x=axis===0?n*STEP+STEP/2+ROAD*.67:q*STEP+STEP/2,y=axis===0?q*STEP+STEP/2:n*STEP+STEP/2+ROAD*.67,p=worldToScreen(x,y);if(p.x<0||p.x>w||p.y<0||p.y>h)continue;ctx.fillStyle="#c8b879";ctx.beginPath();ctx.arc(p.x,p.y,2,0,TAU);ctx.fill();ctx.fillStyle="rgba(255,219,131,.09)";ctx.beginPath();ctx.arc(p.x,p.y,13,0,TAU);ctx.fill()}}
+}
+function drawCar(x,y,a,color,policeCar=false){
+ const p=worldToScreen(x,y);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(a);
+ ctx.fillStyle="rgba(0,0,0,.4)";ctx.beginPath();ctx.ellipse(2,5,19,11,0,0,TAU);ctx.fill();
+ ctx.fillStyle="#141918";ctx.fillRect(-13,-13,8,4);ctx.fillRect(7,-13,8,4);ctx.fillRect(-13,9,8,4);ctx.fillRect(7,9,8,4);
+ ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(-19,-9,38,18,5);ctx.fill();
+ ctx.fillStyle=policeCar?"#233f54":"#243437";ctx.beginPath();ctx.roundRect(-5,-7,13,14,3);ctx.fill();
+ ctx.fillStyle="rgba(209,234,221,.7)";ctx.fillRect(8,-6,6,12);
+ ctx.fillStyle="#f7edc2";ctx.fillRect(16,-6,3,4);ctx.fillRect(16,2,3,4);
+ ctx.fillStyle="#e64638";ctx.fillRect(-19,-6,2,4);ctx.fillRect(-19,2,2,4);
+ if(policeCar){ctx.fillStyle="#e94a4a";ctx.fillRect(-2,-10,5,2);ctx.fillStyle="#55d7f3";ctx.fillRect(3,-10,5,2)}
+ ctx.restore();
+}
+function drawPerson(x,y,a){
+ const p=worldToScreen(x,y);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(a);
+ ctx.fillStyle="rgba(0,0,0,.36)";ctx.beginPath();ctx.ellipse(2,5,8,5,0,0,TAU);ctx.fill();
+ ctx.fillStyle="#17201e";ctx.fillRect(-5,-5,4,4);ctx.fillRect(2,-5,4,4);
+ ctx.fillStyle="#f2b18b";ctx.beginPath();ctx.arc(0,-5,5,0,TAU);ctx.fill();
+ ctx.fillStyle="#ec6b51";ctx.beginPath();ctx.roundRect(-5,-1,10,11,3);ctx.fill();
+ ctx.fillStyle="#d9ff5a";ctx.fillRect(1,-2,2,5);ctx.restore()
+}
+function drawObjective(x,y,color,label){
+ let p=worldToScreen(x,y),pulse=(Math.sin(performance.now()/260)+1)/2;
+ ctx.strokeStyle=color;ctx.lineWidth=2;ctx.globalAlpha=.65;ctx.beginPath();ctx.arc(p.x,p.y,16+pulse*9,0,TAU);ctx.stroke();ctx.globalAlpha=1;
+ ctx.fillStyle=color;ctx.beginPath();ctx.arc(p.x,p.y,4,0,TAU);ctx.fill();
+ ctx.fillStyle="#f1f2de";ctx.font="700 10px 'Barlow Condensed',sans-serif";ctx.textAlign="center";ctx.fillText(label,p.x,p.y-23-pulse*3);
+}
+function drawMinimap(){
+ const W=150,scale=W/WORLD;mctx.fillStyle="#172326";mctx.fillRect(0,0,W,W);
+ for(let n=0;n<10;n++){let q=(n*STEP+STEP/2)*scale;mctx.fillStyle="#4b5550";mctx.fillRect(q-2,0,4,W);mctx.fillRect(0,q-2,W,4)}
+ buildings.forEach(b=>{if(b.park){mctx.fillStyle="#3c6047";mctx.fillRect(b.x*scale,b.y*scale,b.w*scale,b.h*scale)}});
+ mctx.fillStyle="#297d7c";mctx.fillRect(W-2,0,2,W);
+ if(missionStage<2){let o=missionStage===0?checkpoint:dropoff;mctx.fillStyle=missionStage===0?"#d9ff5a":"#52e5d4";mctx.beginPath();mctx.arc(o.x*scale,o.y*scale,3.2,0,TAU);mctx.fill()}
+ police.forEach(p=>{mctx.fillStyle="#ef5b58";mctx.fillRect(p.x*scale-1,p.y*scale-1,3,3)});
+ const actor=activePosition();mctx.fillStyle="#fff";mctx.beginPath();mctx.arc(actor.x*scale,actor.y*scale,3,0,TAU);mctx.fill();
+ mctx.strokeStyle="#d9ff5a";mctx.lineWidth=1;mctx.beginPath();mctx.arc(actor.x*scale,actor.y*scale,5,0,TAU);mctx.stroke()
+}
+function update(dt){
+ const up=keys.has("w")||keys.has("arrowup"),down=keys.has("s")||keys.has("arrowdown"),left=keys.has("a")||keys.has("arrowleft"),right=keys.has("d")||keys.has("arrowright"),hand=keys.has(" ");
+ if(keys.has("f")){keys.delete("f");if(!onFoot&&Math.abs(player.v)<.45){onFoot=true;foot.x=player.x-Math.sin(player.a)*28;foot.y=player.y+Math.cos(player.a)*28;foot.a=player.a;showToast("차에서 내렸습니다")}else if(onFoot&&Math.hypot(foot.x-player.x,foot.y-player.y)<90){onFoot=false;player.a=foot.a;showToast("차량에 탑승했습니다")}else if(onFoot)showToast("차량 가까이 가서 F를 누르세요")}
+ if(onFoot){
+  const dx=(right?1:0)-(left?1:0),dy=(down?1:0)-(up?1:0),len=Math.hypot(dx,dy);
+  if(len){const vx=dx/len*dt*.105,vy=dy/len*dt*.105;if(!blocked(foot.x+vx,foot.y))foot.x+=vx;if(!blocked(foot.x,foot.y+vy))foot.y+=vy;foot.a=Math.atan2(vy,vx)}
+ }else{
+  let max=roadAt(player.x,player.y)?4.3:2.1;
+  if(up)player.v=Math.min(max,player.v+.0042*dt);else if(down)player.v=Math.max(-2.2,player.v-.0038*dt);else player.v*=Math.pow(.986,dt/16.7);
+  if(hand)player.v*=Math.pow(.94,dt/16.7);
+  const steer=(left?-1:0)+(right?1:0);if(Math.abs(player.v)>.08)player.a+=steer*.0024*dt*Math.sign(player.v)*(.45+Math.min(1,Math.abs(player.v)/2));
+  const nx=player.x+Math.cos(player.a)*player.v*dt*.055,ny=player.y+Math.sin(player.a)*player.v*dt*.055;
+  if(!blocked(nx,ny)){player.x=nx;player.y=ny}else{player.v*=-.2;if(Math.abs(player.v)>1.3)setWanted(wanted+1)}
+  if(hand&&Math.abs(player.v)>2)player.skid=12;else player.skid=Math.max(0,player.skid-dt/16);
+ }
+ const actor=activePosition();
+ // E starts each delivery leg; trigger is also proximity-based.
+ if(keys.has("e")){keys.delete("e");if(missionStage===0&&Math.hypot(actor.x-checkpoint.x,actor.y-checkpoint.y)<110){missionStage=1;showToast("PACKAGE SECURED");document.querySelector("#missionTitle").textContent="목적지로 이동";document.querySelector("#missionText").innerHTML="물건을 목적지까지 배달하세요.<br>경찰을 따돌리면 보너스를 받을 수 있습니다.";document.querySelector("#reward").textContent="$ 2,500"}else if(missionStage===0)showToast("픽업 지점 가까이에서 E를 누르세요")}
+ if(missionStage===0&&Math.hypot(actor.x-checkpoint.x,actor.y-checkpoint.y)<62){missionStage=1;showToast("PACKAGE SECURED");document.querySelector("#missionTitle").textContent="목적지로 이동";document.querySelector("#missionText").innerHTML="물건을 목적지까지 배달하세요.<br>경찰을 따돌리면 보너스를 받을 수 있습니다."}
+ if(missionStage===1&&Math.hypot(actor.x-dropoff.x,actor.y-dropoff.y)<65){missionStage=2;cash+=2500;showToast("배송 완료 &nbsp; +$2,500");setTimeout(()=>{missionIndex++;checkpoint={x:STEP*(.5+Math.floor(rand(missionIndex,4)*7)),y:STEP*(.5+Math.floor(rand(missionIndex+5,2)*7))};dropoff={x:STEP*(.5+Math.floor(rand(missionIndex+9,3)*7)),y:STEP*(.5+Math.floor(rand(missionIndex+11,1)*7))};missionStage=0;document.querySelector("#missionLabel").textContent=`SIDE JOB  /  ${String(missionIndex+1).padStart(2,"0")}`;document.querySelector("#missionTitle").textContent="새로운 배송";document.querySelector("#missionText").innerHTML="지도에 표시된 픽업 지점으로 가세요.<br>물건을 받은 뒤 목적지까지 배달하면 됩니다.";},1800)}
+ // Cops spawn and pursue while wanted.
+ if(wanted>0&&police.length<Math.min(wanted,4)&&Math.random()<.012*dt/16){let a=Math.random()*TAU;police.push({x:actor.x+Math.cos(a)*420,y:actor.y+Math.sin(a)*420,a:0})}
+ for(let i=police.length-1;i>=0;i--){let p=police[i],a=Math.atan2(actor.y-p.y,actor.x-p.x);p.a=a;p.x+=Math.cos(a)*(1.2+wanted*.16)*dt*.055;p.y+=Math.sin(a)*(1.2+wanted*.16)*dt*.055;if(Math.hypot(actor.x-p.x,actor.y-p.y)<30){player.v*=.72;if(Math.random()<.015)setWanted(wanted+1)}}
+ if(wanted>0&&!police.length&&Math.random()<.002*dt)setWanted(wanted-1);
+ camera.x+=(actor.x-camera.x)*Math.min(1,dt*.006);camera.y+=(actor.y-camera.y)*Math.min(1,dt*.006);
+ document.querySelector("#speed").textContent=onFoot?"---":String(Math.round(Math.abs(player.v)*31)).padStart(3,"0");
+ document.querySelector(".unit").textContent=onFoot?"ON FOOT":"KM/H";
+ let district=actor.x>WORLD-500?"OCEAN DRIVE":actor.y>WORLD*.65?"LITTLE HAVANA":actor.x>WORLD*.58?"VICE POINT":"SOUTH BEACH";
+ document.querySelector("#district").textContent=district;document.querySelector("#location").textContent=`${district}  ·  VICE CITY`;
+}
+function draw(){
+ ctx.clearRect(0,0,w,h);drawRoads();
+ if(missionStage===0)drawObjective(checkpoint.x,checkpoint.y,"#d9ff5a","PICK UP");
+ if(missionStage===1)drawObjective(dropoff.x,dropoff.y,"#57e6d3","DROP OFF");
+ police.forEach(p=>drawCar(p.x,p.y,p.a,"#f0e9d0",true));
+ drawCar(player.x,player.y,player.a,"#d9ff5a");
+ if(onFoot)drawPerson(foot.x,foot.y,foot.a);
+ if(player.skid>0){let p=worldToScreen(player.x,player.y);ctx.strokeStyle="rgba(226,226,202,.28)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p.x-12,p.y+10);ctx.lineTo(p.x-22,p.y+19);ctx.moveTo(p.x-12,p.y-10);ctx.lineTo(p.x-22,p.y-19);ctx.stroke()}
+ drawMinimap();
+}
+function loop(t){let dt=Math.min(t-last||16,40);last=t;if(started)update(dt);draw();requestAnimationFrame(loop)}
+document.querySelector("#start").addEventListener("click",()=>{started=true;document.querySelector("#intro").classList.add("hide");showToast("VICE CITY — 자유 주행 시작")});
+requestAnimationFrame(loop);
+})();
+</script>
+<script src="./three.min.js"></script>
+<script src="./game3d.js"></script>
+</body>
+</html>
